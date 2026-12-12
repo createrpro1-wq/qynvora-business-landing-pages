@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243b">
+  <meta name="description" content="An architectural blueprint-inspired website concept for J Palace Construction Ventures.">
+  <title>J Palace Construction Ventures | Architecture & Civil Works</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#f3f0e7;--paper:#10243b;--muted:#aab8c7;--accent:#ff6c35;--accent-ink:#ff6c35;--line:#ffffff2b;--button:#ff6c35;--button-text:white;--footer-bg:#0b1929;--footer-text:#aab8c7}
+    body.palace{background:#10243b;color:#f3f0e7}
+    .palace .announcement{background:#ff6c35;color:white;font:700 9px "Space Mono",monospace}
+    .palace .nav{background:#10243b;border-color:#ffffff20}
+    .palace .brand{font:700 22px "Oswald",sans-serif;letter-spacing:.03em}
+    .palace .brand span{color:#ff6c35}
+    .palace .nav-links{font-size:11px}
+    .palace .nav-links a:not(.button):hover{color:#ff6c35}
+    .palace .nav-toggle{color:white}
+    .palace .button{border-radius:1px;text-transform:uppercase}
+    .palace .button.outline{color:#f3f0e7;border-color:#ffffff58}
+    .palace .button.outline:hover{color:#10243b;background:#f3f0e7}
+    .palace-hero{position:relative;display:grid;grid-template-columns:1fr .95fr;min-height:690px;padding:0 6vw;overflow:hidden}
+    .palace-copy{z-index:2;display:flex;flex-direction:column;justify-content:center;padding:80px 4vw 78px 0}
+    .palace-code,.palace-label{color:#ff9268;font:400 10px "Space Mono",monospace;letter-spacing:.13em;text-transform:uppercase}
+    .palace-copy h1{max-width:720px;margin:26px 0 23px;font:700 clamp(66px,8.5vw,120px)/.86 "Oswald",sans-serif;letter-spacing:-.035em;text-transform:uppercase}
+    .palace-copy h1 em{color:#ff6c35;font-style:normal}
+    .palace-copy p{max-width:500px;color:#b9c5d1;font-size:15px;line-height:1.85}
+    .palace-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
+    .palace-location{margin-top:32px;color:#b9c5d1;font:400 10px "Space Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+    .palace-art{position:relative;min-height:625px;margin:32px 0 32px;background:#193654;overflow:hidden}
+    .palace-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;animation:structure-arrives 1.1s ease-out both}
+    .palace-art:before{position:absolute;z-index:1;inset:7%;border:1px solid #ffffff65;background:repeating-linear-gradient(90deg,transparent 0 34px,#ffffff1c 35px 36px),repeating-linear-gradient(0deg,transparent 0 34px,#ffffff1c 35px 36px);content:"";animation:grid-draw 1.6s ease-out both}
+    .palace-art:after{position:absolute;z-index:2;top:39%;left:-12%;width:125%;height:17px;background:#ff6c35;box-shadow:0 52px 0 #2976dc;transform:rotate(-18deg);content:"";animation:beam-enter 1s .3s ease-out both}
+    .palace-art-label{z-index:3;position:absolute;right:9%;bottom:11%;padding:12px 14px;color:#fff;background:#10243b;font:400 9px "Space Mono",monospace;letter-spacing:.11em}
+    .palace-coord{z-index:3;position:absolute;top:10%;left:10%;color:white;font:400 9px "Space Mono",monospace;letter-spacing:.14em}
+    .palace-data{display:flex;justify-content:space-between;gap:14px;padding:18px 6vw;color:#10243b;background:#ff6c35;font:700 9px "Space Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+    .palace-intro{display:grid;grid-template-columns:.75fr 1.25fr;gap:8vw;padding:104px 8vw 92px}
+    .palace-intro h2,.palace-cap-head h2,.palace-contact h2{margin:12px 0;font:700 clamp(44px,6.8vw,82px)/.9 "Oswald",sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+    .palace-intro p{max-width:670px;color:#aab8c7;font-size:14px;line-height:1.9}
+    .palace-capabilities{padding:82px 6vw 104px;background:#f3f0e7;color:#10243b}
+    .palace-cap-head{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:43px}
+    .palace-cap-head .palace-label{color:#d65026}
+    .palace-cap-head p{max-width:350px;color:#586675;font-size:13px;line-height:1.8}
+    .palace-cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .palace-cap{position:relative;min-height:405px;background:#d9dedb;overflow:hidden}
+    .palace-cap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+    .palace-cap:hover img{transform:scale(1.05)}
+    .palace-cap:after{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,36,59,.05) 20%,rgba(16,36,59,.9));content:""}
+    .palace-cap-copy{z-index:1;position:absolute;right:22px;bottom:22px;left:22px;color:white}
+    .palace-cap-copy small{color:#ff9b72;font:400 9px "Space Mono",monospace;letter-spacing:.11em}
+    .palace-cap-copy h3{margin:12px 0 7px;font:600 30px "Oswald",sans-serif;text-transform:uppercase}
+    .palace-cap-copy p{max-width:290px;margin:0;color:#e0e5e9;font-size:12px;line-height:1.7}
+    .palace-method{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:center;padding:96px 8vw}
+    .palace-method h2{margin:13px 0;font:700 clamp(42px,6vw,72px)/.9 "Oswald",sans-serif;text-transform:uppercase}
+    .palace-method p{max-width:430px;color:#aab8c7;font-size:13px;line-height:1.8}
+    .method-track{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+    .method-track:before{position:absolute;top:15px;right:0;left:0;height:1px;background:#ffffff55;content:""}
+    .method-step{position:relative;padding:0 12px 0 0}
+    .method-step:before{position:relative;z-index:1;display:block;width:9px;height:9px;border:3px solid #10243b;border-radius:50%;background:#ff6c35;box-shadow:0 0 0 1px #ff6c35;content:""}
+    .method-step span{display:block;margin-top:22px;color:#ff9268;font:400 9px "Space Mono",monospace}
+    .method-step strong{display:block;margin-top:8px;font:500 19px "Oswald",sans-serif;text-transform:uppercase}
+    .palace-contact{display:grid;grid-template-columns:1fr .75fr;gap:50px;padding:92px 8vw;background:#193654}
+    .palace-contact .palace-label{color:#ff9b72}
+    .palace-contact h2{max-width:620px}
+    .palace-contact p{max-width:455px;color:#bdc9d5;font-size:14px;line-height:1.8}
+    .palace-contact .button{margin-top:15px}
+    .palace-info{align-self:center;border-top:1px solid #ffffff44}
+    .palace-info-row{display:grid;grid-template-columns:80px 1fr;gap:14px;padding:19px 0;border-bottom:1px solid #ffffff44}
+    .palace-info-row span{color:#ff9b72;font:400 9px "Space Mono",monospace;letter-spacing:.13em}
+    .palace-info-row a,.palace-info-row b{font-size:13px}
+    .palace .footer{font:9px "Space Mono",monospace}
+    @keyframes structure-arrives{from{transform:scale(1.08);filter:brightness(.5)}to{transform:scale(1);filter:brightness(1)}}
+    @keyframes grid-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+    @keyframes beam-enter{from{opacity:0;transform:translateX(-20%) rotate(-18deg)}to{opacity:1;transform:translateX(0) rotate(-18deg)}}
+    @media(max-width:850px){.palace-hero{grid-template-columns:1fr;padding:0 5vw 45px}.palace-copy{padding:50px 0 30px}.palace-art{min-height:460px;margin:0}.palace-intro,.palace-method,.palace-contact{grid-template-columns:1fr}.palace-cap-head{align-items:start;flex-direction:column}.palace-cap-grid{grid-template-columns:1fr 1fr}.palace-cap:last-child{grid-column:span 2}}
+    @media(max-width:560px){.palace-copy h1{font-size:clamp(62px,17vw,88px)}.palace-art{min-height:360px}.palace-data{justify-content:flex-start;flex-wrap:wrap}.palace-cap-grid{grid-template-columns:1fr}.palace-cap:last-child{grid-column:auto}.palace-cap{min-height:330px}.method-track{grid-template-columns:1fr 1fr;gap:26px 10px}.method-track:before{display:none}.palace-contact{padding:72px 6vw}}
+    @media(prefers-reduced-motion:reduce){.palace-art img,.palace-art:before,.palace-art:after{animation:none}.palace-cap img{transition:none}}
+  </style>
+</head>
+<body class="palace">
+  <div class="announcement">Architecture · Structural design · Civil construction · Procurement</div>
+  <header class="nav"><a class="brand" href="index.html">J PALACE <span>/ VENTURES</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button><nav class="nav-links" id="primary-nav" aria-label="Main navigation"><a href="#capabilities">Capabilities</a><a href="#method">Method</a><a href="#contact">Contact</a><a class="button" href="#contact">Project review <span class="arrow">↗</span></a></nav></header>
+  <main>
+    <section class="palace-hero">
+      <div class="palace-copy"><span class="palace-code">05 / Design to delivery / Delta State</span><h1>Plan well.<br>Build with<br><em>purpose.</em></h1><p>Civil construction, architectural design, structural engineering, procurement and technical support for residential and commercial projects.</p><div class="palace-actions"><a class="button" href="#contact">Discuss a project <span class="arrow">↗</span></a><a class="button outline" href="#capabilities">Explore capabilities</a></div><div class="palace-location">Asaba / Delta State / Nigeria</div></div>
+      <div class="palace-art"><img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1400&q=88" alt="Contemporary architectural project with clean structural lines"><span class="palace-coord">JPCV / ARCHITECTURE / 06°12′N</span><span class="palace-art-label">From drawing board to delivery</span></div>
+    </section>
+    <div class="palace-data"><span>01 / Architecture</span><span>02 / Structural</span><span>03 / Civil works</span><span>04 / Procurement</span><span>05 / Technical support</span></div>
+    <section class="palace-intro"><div><span class="palace-label">A connected project approach</span><h2>Make the plan buildable.</h2></div><div><p>Construction projects need coordination between design decisions, structural requirements, materials and execution. J Palace Construction Ventures brings architectural design, civil construction and engineering support into one project conversation.</p><p>Share the site, intended use and current project stage to discuss what support may be needed. Project scope and technical details should be confirmed directly with the team.</p></div></section>
+    <section class="palace-capabilities" id="capabilities"><div class="palace-cap-head"><div><span class="palace-label">Core capabilities / Asaba</span><h2>From the drawing board<br>to the site.</h2></div><p>Design, construction and engineering support that can be discussed around the needs of your project.</p></div>
+      <div class="palace-cap-grid">
+        <article class="palace-cap reveal"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=82" alt="Architectural plan and building design materials" loading="lazy"><div class="palace-cap-copy"><small>01 / DESIGN</small><h3>Architecture</h3><p>Architectural design and planning for residential and commercial project briefs.</p></div></article>
+        <article class="palace-cap reveal"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=82" alt="Civil construction work at a building site" loading="lazy"><div class="palace-cap-copy"><small>02 / CONSTRUCTION</small><h3>Civil works</h3><p>Construction support informed by project analysis and technical requirements.</p></div></article>
+        <article class="palace-cap reveal"><img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=900&q=82" alt="Completed modern architectural building exterior" loading="lazy"><div class="palace-cap-copy"><small>03 / ENGINEERING</small><h3>Project support</h3><p>Structural engineering, procurement and technical assistance through delivery.</p></div></article>
+      </div>
+    </section>
+    <section class="palace-method" id="method"><div><span class="palace-label">Project framework</span><h2>Think it through.<br>Then build.</h2><p>Start by sharing the brief, project stage and technical needs. The team can discuss a suitable way forward.</p></div><div class="method-track"><div class="method-step"><span>PHASE 01</span><strong>Brief</strong></div><div class="method-step"><span>PHASE 02</span><strong>Design</strong></div><div class="method-step"><span>PHASE 03</span><strong>Build</strong></div><div class="method-step"><span>PHASE 04</span><strong>Support</strong></div></div></section>
+    <section class="palace-contact" id="contact"><div><span class="palace-label">Start a project discussion</span><h2>Build with purpose.</h2><p>Call to discuss a construction, design or engineering project in Asaba and Delta State.</p><a class="button" href="tel:+2348035079710">Call +234 803 507 9710 <span class="arrow">↗</span></a></div><div class="palace-info"><div class="palace-info-row"><span>PHONE</span><a href="tel:+2348035079710">+234 803 507 9710</a></div><div class="palace-info-row"><span>LOCATION</span><b>Asaba, Delta State, Nigeria</b></div><div class="palace-info-row"><span>ENQUIRIES</span><b>Design · Civil works · Engineering</b></div></div></section>
+  </main>
+  <footer class="footer"><strong>J PALACE CONSTRUCTION VENTURES</strong><div class="footer-links"><a href="#capabilities">Capabilities</a><a href="#method">Method</a><a href="#contact">Contact</a></div><span>Concept preview · Verify details before launch</span></footer>
+  <div class="preview-note">Concept by QYNVORA-SOLUTIONS · Stock imagery is illustrative, not company-owned projects.</div>
+  <script src="site.js"></script>
+</body>
+</html>

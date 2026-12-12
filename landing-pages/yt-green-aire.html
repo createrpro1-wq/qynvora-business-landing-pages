@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eff5ef">
+  <meta name="description" content="A clean, systems-led website concept for YT Green Aire Corp.">
+  <title>YT Green Aire Corp. | HVAC & Controlled Environments</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#0b2d20;--paper:#edf4ee;--muted:#607166;--accent:#a9daba;--accent-ink:#347350;--line:#0b2d2026;--button:#123b2b;--button-text:white;--footer-bg:#092419;--footer-text:#d1dfd4}
+    body.green{background:#edf4ee;color:#0b2d20}
+    .green .announcement{background:#dceee0;color:#19452e}
+    .green .nav{background:#edf4ee;border-color:#0b2d2024}
+    .green .brand{font-size:21px;letter-spacing:-.07em}
+    .green .brand span{color:#39865e}
+    .green .nav-links a:not(.button):hover{color:#39865e}
+    .green .nav-toggle{color:#0b2d20}
+    .air-hero{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:4vw;align-items:center;min-height:670px;padding:70px 7vw 78px;overflow:hidden}
+    .air-copy{z-index:2;max-width:620px}
+    .air-kicker,.air-label{color:#39865e;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .air-copy h1{margin:19px 0 25px;font:500 clamp(62px,8.5vw,116px)/.86 "Newsreader",Georgia,serif;letter-spacing:-.075em}
+    .air-copy h1 em{color:#39865e;font-weight:400}
+    .air-copy p{max-width:490px;color:#586b5f;font-size:16px;line-height:1.9}
+    .air-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:27px}
+    .green .button{border-radius:999px}
+    .green .button.outline{border-color:#0b2d2055;color:#0b2d20}
+    .air-orbit{position:absolute;top:15%;left:44%;width:205px;aspect-ratio:1;border:1px solid #45875b3b;border-radius:50%;pointer-events:none;animation:orbit-turn 22s linear infinite}
+    .air-orbit:before,.air-orbit:after{position:absolute;inset:15%;border:1px solid #45875b3b;border-radius:50%;content:""}
+    .air-orbit:after{inset:32%;background:#c9ebd0;border:0;box-shadow:0 12px 45px #75a8833d}
+    .air-photo{position:relative;min-height:530px;overflow:hidden;border-radius:48% 48% 12px 12px;background:#d3e6d7;box-shadow:0 35px 80px #1f62441b}
+    .air-photo img{position:absolute;width:100%;height:100%;object-fit:cover;animation:cooling-arrive 1.3s cubic-bezier(.15,.7,.25,1) both}
+    .air-photo:after{position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(9,36,25,.66));content:""}
+    .air-photo-label{z-index:1;position:absolute;right:22px;bottom:22px;left:22px;color:white;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    .air-spec{position:absolute;z-index:2;right:0;bottom:42px;width:185px;padding:19px 20px;color:#0b2d20;background:#dff0e1;border-radius:14px;box-shadow:0 20px 50px #0924191c}
+    .air-spec b{display:block;font:500 32px "Newsreader",Georgia,serif}
+    .air-spec span{display:block;margin-top:5px;color:#607166;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    .air-ribbon{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 38px;padding:18px 5vw;border-top:1px solid #0b2d2025;border-bottom:1px solid #0b2d2025;color:#234a33;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .air-ribbon span:before{content:"✳";margin-right:9px;color:#39865e}
+    .air-intro{display:grid;grid-template-columns:.75fr 1.25fr;gap:8vw;align-items:start;padding:108px 9vw 96px}
+    .air-intro h2,.air-service-head h2,.air-contact h2{margin:13px 0;font:500 clamp(42px,6.6vw,82px)/.95 "Newsreader",Georgia,serif;letter-spacing:-.065em}
+    .air-intro p{max-width:680px;margin:6px 0 17px;color:#586b5f;font-size:15px;line-height:1.95}
+    .air-systems{padding:80px 8vw 110px;background:#e2eee4}
+    .air-service-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:44px}
+    .air-service-head p{max-width:350px;color:#586b5f;font-size:13px;line-height:1.8}
+    .system-list{border-top:1px solid #183b2835}
+    .system-row{display:grid;grid-template-columns:70px .8fr 1.2fr 160px;align-items:center;gap:22px;padding:22px 0;border-bottom:1px solid #183b2835}
+    .system-num{align-self:start;padding-top:6px;color:#39865e;font-size:10px;font-weight:800;letter-spacing:.12em}
+    .system-row h3{margin:0;font:500 clamp(26px,3vw,38px) "Newsreader",Georgia,serif}
+    .system-row p{margin:0;color:#586b5f;font-size:12px;line-height:1.7}
+    .system-thumb{height:92px;overflow:hidden;border-radius:8px;background:#c8dfcd}
+    .system-thumb img{height:100%;object-fit:cover;transition:transform .7s}
+    .system-row:hover .system-thumb img{transform:scale(1.08)}
+    .air-process{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding:100px 9vw}
+    .air-process h2{max-width:470px;margin:14px 0;font:500 clamp(42px,6vw,72px)/.95 "Newsreader",Georgia,serif;letter-spacing:-.06em}
+    .air-process p{max-width:460px;color:#586b5f;font-size:14px;line-height:1.8}
+    .process-steps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .process-step{min-height:150px;padding:20px;border:1px solid #0b2d2025;border-radius:12px;background:#f8faf6}
+    .process-step strong{display:block;color:#39865e;font-size:10px;letter-spacing:.12em}
+    .process-step span{display:block;margin-top:25px;font:500 24px "Newsreader",Georgia,serif}
+    .air-contact{display:grid;grid-template-columns:1fr .75fr;gap:45px;padding:90px 9vw;color:white;background:#123b2b}
+    .air-contact .air-label{color:#b9e2c3}
+    .air-contact h2{max-width:610px}
+    .air-contact p{max-width:460px;color:#c9d8cd;font-size:14px;line-height:1.8}
+    .air-contact .button{--button:#b9e2c3;--button-text:#123b2b;margin-top:14px}
+    .air-details{align-self:center;border-top:1px solid #ffffff3d}
+    .air-detail{display:grid;grid-template-columns:86px 1fr;gap:16px;padding:19px 0;border-bottom:1px solid #ffffff3d}
+    .air-detail span{color:#b9e2c3;font-size:9px;font-weight:800;letter-spacing:.15em}
+    .air-detail a,.air-detail b{font-size:14px;font-weight:600}
+    .green .footer{background:#092419}
+    @keyframes orbit-turn{to{transform:rotate(360deg)}}
+    @keyframes cooling-arrive{from{transform:scale(1.08);filter:saturate(.6)}to{transform:scale(1);filter:saturate(1)}}
+    @media(max-width:850px){.air-hero{grid-template-columns:1fr;padding:48px 6vw}.air-copy{padding:0 0 28px}.air-photo{min-height:430px}.air-orbit{left:auto;right:15%;top:8%;width:150px}.air-spec{right:12px;bottom:20px}.air-intro,.air-process,.air-contact{grid-template-columns:1fr}.air-service-head{align-items:start;flex-direction:column}.system-row{grid-template-columns:46px 1fr 125px}.system-row p{grid-column:2}.system-thumb{grid-column:3;grid-row:1 / span 2}}
+    @media(max-width:560px){.air-copy h1{font-size:clamp(58px,16vw,82px)}.air-photo{min-height:370px}.air-ribbon{justify-content:flex-start}.system-row{grid-template-columns:38px 1fr}.system-row p{grid-column:2}.system-thumb{display:none}.process-steps{grid-template-columns:1fr 1fr}.air-contact{padding:70px 6vw}}
+    @media(prefers-reduced-motion:reduce){.air-orbit{animation:none}.air-photo img,.system-thumb img{animation:none;transition:none}}
+  </style>
+</head>
+<body class="green">
+  <div class="announcement">HVAC · Chillers · Cold storage · Cleanrooms</div>
+  <header class="nav"><a class="brand" href="index.html">YT <span>GREEN AIRE</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button><nav class="nav-links" id="primary-nav" aria-label="Main navigation"><a href="#systems">Solutions</a><a href="#approach">Approach</a><a href="#contact">Contact</a><a class="button" href="#contact">Discuss a project <span class="arrow">↗</span></a></nav></header>
+  <main>
+    <section class="air-hero">
+      <div class="air-copy"><span class="air-kicker">02 / Air, temperature & control</span><h1>Better air.<br><em>Better spaces.</em></h1><p>HVAC systems, chillers, air handling, cleanroom products and smoke-control design for commercial and industrial facilities.</p><div class="air-actions"><a class="button" href="#contact">Talk through the brief <span class="arrow">↗</span></a><a class="button outline" href="#systems">See the systems</a></div></div>
+      <div class="air-photo"><img src="https://images.unsplash.com/photo-1774290331891-5d759056c68d?auto=format&fit=crop&w=1400&q=88" alt="Industrial chiller and rooftop HVAC equipment"><span class="air-photo-label">Mechanical systems / controlled conditions</span><div class="air-spec"><b>HVAC</b><span>Facility environment systems</span></div></div>
+      <span class="air-orbit" aria-hidden="true"></span>
+    </section>
+    <div class="air-ribbon"><span>Chillers</span><span>VRF systems</span><span>Air handling</span><span>Cleanrooms</span><span>Cold storage</span><span>Smoke control</span></div>
+    <section class="air-intro" id="approach"><div><span class="air-label">The environment comes first</span><h2>One system conversation.</h2></div><div><p>When a facility depends on stable temperatures, clean air or specialist ventilation, system choices matter. YT Green Aire works across HVAC, chillers, air-handling equipment and controlled environments.</p><p>Bring the facility type, operating needs and project stage to the first discussion. Final specifications depend on the building and its requirements.</p><a class="button outline" href="#contact">Discuss your requirements <span class="arrow">↗</span></a></div></section>
+    <section class="air-systems" id="systems"><div class="air-service-head"><div><span class="air-label">Technical systems</span><h2>Designed around the environment.</h2></div><p>Explore the system areas supported by the team. Start with how your facility needs to perform.</p></div>
+      <div class="system-list">
+        <article class="system-row reveal"><span class="system-num">01 / COOLING</span><h3>Chillers & VRF</h3><p>Cooling-system solutions for facilities with demanding comfort and operational needs.</p><div class="system-thumb"><img src="https://images.unsplash.com/photo-1774290331891-5d759056c68d?auto=format&fit=crop&w=500&q=78" alt="Rooftop chiller equipment" loading="lazy"></div></article>
+        <article class="system-row reveal"><span class="system-num">02 / AIR SYSTEMS</span><h3>Air handling</h3><p>DX and chilled-water air-handling systems for commercial and industrial spaces.</p><div class="system-thumb"><img src="https://images.unsplash.com/photo-1792799881226-e841c0f9c125?auto=format&fit=crop&w=500&q=78" alt="HVAC technician servicing air-conditioning equipment" loading="lazy"></div></article>
+        <article class="system-row reveal"><span class="system-num">03 / CONTROLLED</span><h3>Cleanrooms</h3><p>Cleanroom products, HEPA and ULPA filtration, and controlled-environment requirements.</p><div class="system-thumb"><img src="https://images.unsplash.com/photo-1790132882729-3193d4ecc081?auto=format&fit=crop&w=500&q=78" alt="Cleanroom machinery in a laboratory" loading="lazy"></div></article>
+        <article class="system-row reveal"><span class="system-num">04 / STORAGE</span><h3>Cold storage</h3><p>Temperature-controlled facility systems for specialist storage environments.</p><div class="system-thumb"><img src="https://images.unsplash.com/photo-1792444820280-2fc34497c78c?auto=format&fit=crop&w=500&q=78" alt="Commercial cold-storage room with refrigerator" loading="lazy"></div></article>
+      </div>
+    </section>
+    <section class="air-process"><div><span class="air-label">Project conversation</span><h2>Start with the facility, not a guess.</h2><p>Facility use, operating conditions, air quality and temperature stability shape a useful technical brief.</p></div><div class="process-steps"><div class="process-step"><strong>01 / CONTEXT</strong><span>What the space does</span></div><div class="process-step"><strong>02 / CONDITIONS</strong><span>What it needs to control</span></div><div class="process-step"><strong>03 / SYSTEM</strong><span>What the project requires</span></div><div class="process-step"><strong>04 / DISCUSS</strong><span>Talk with the team</span></div></div></section>
+    <section class="air-contact" id="contact"><div><span class="air-label">Start a project conversation</span><h2>Bring us the specification.</h2><p>Call to discuss facility requirements and the services that may fit your project.</p><a class="button" href="tel:+63282815824">Call +63 2 8281 5824 <span class="arrow">↗</span></a></div><div class="air-details"><div class="air-detail"><span>PHONE</span><a href="tel:+63282815824">+63 2 8281 5824</a></div><div class="air-detail"><span>FOCUS</span><b>HVAC · Chillers · Cleanrooms</b></div><div class="air-detail"><span>PROJECTS</span><b>Commercial & industrial facilities</b></div></div></section>
+  </main>
+  <footer class="footer"><strong>YT GREEN AIRE CORP.</strong><div class="footer-links"><a href="#systems">Solutions</a><a href="#approach">Approach</a><a href="#contact">Contact</a></div><span>Concept preview · Verify details before launch</span></footer>
+  <div class="preview-note">Concept by QYNVORA-SOLUTIONS · Stock imagery is illustrative, not company-owned equipment.</div>
+  <script src="site.js"></script>
+</body>
+</html>

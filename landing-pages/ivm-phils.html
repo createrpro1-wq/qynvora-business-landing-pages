@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2d">
+  <meta name="description" content="A technical electrical-contractor website concept for IVM Phils Services & Contractor.">
+  <title>IVM Phils Services & Contractor | Electrical Systems</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#f4f4ef;--paper:#101a2d;--muted:#a9b5c6;--accent:#fa4b3b;--accent-ink:#fa4b3b;--line:#ffffff27;--button:#fa4b3b;--button-text:white;--footer-bg:#0b1220;--footer-text:#a9b5c6}
+    body.ivm{background:#101a2d;color:#f4f4ef;font-family:"Archivo",sans-serif}
+    .ivm .announcement{background:#fa4b3b;color:white;font:500 9px "IBM Plex Mono",monospace}
+    .ivm .nav{background:#101a2d;border-color:#ffffff20}
+    .ivm .brand{font-weight:900;letter-spacing:-.04em}
+    .ivm .brand span{color:#fa4b3b}
+    .ivm .nav-links{font:500 10px "IBM Plex Mono",monospace;text-transform:uppercase}
+    .ivm .nav-links a:not(.button):hover{color:#fa4b3b}
+    .ivm .nav-toggle{color:#fff}
+    .ivm .button{font:500 10px "IBM Plex Mono",monospace;border-radius:0}
+    .ivm .button.outline{color:#f4f4ef;border-color:#ffffff55}
+    .ivm .button.outline:hover{color:#101a2d;background:#f4f4ef}
+    .panel-hero{position:relative;display:grid;grid-template-columns:1fr .95fr;min-height:690px;padding:0 6vw;overflow:hidden}
+    .panel-copy{z-index:2;display:flex;flex-direction:column;justify-content:center;padding:80px 5vw 76px 0}
+    .panel-code,.panel-label{color:#fa6b5d;font:500 10px "IBM Plex Mono",monospace;letter-spacing:.13em;text-transform:uppercase}
+    .panel-copy h1{max-width:680px;margin:26px 0 24px;font:900 clamp(60px,8.5vw,120px)/.79 "Archivo",sans-serif;letter-spacing:-.09em;text-transform:uppercase}
+    .panel-copy h1 span{color:transparent;-webkit-text-stroke:1.5px #f4f4ef}
+    .panel-copy p{max-width:510px;color:#a9b5c6;font-size:15px;line-height:1.8}
+    .panel-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
+    .panel-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:620px;margin:35px 0 35px;background:#142b4b;overflow:hidden}
+    .panel-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.76;mix-blend-mode:screen;animation:power-on .9s ease-out both}
+    .panel-art:before{position:absolute;inset:8%;border:1px solid #ffffff53;background:repeating-linear-gradient(90deg,transparent 0 39px,#ffffff15 40px 41px),repeating-linear-gradient(0deg,transparent 0 39px,#ffffff15 40px 41px);content:""}
+    .panel-art:after{position:absolute;top:17%;left:0;width:100%;height:2px;background:#fa4b3b;box-shadow:0 0 18px #fa4b3b;content:"";animation:circuit-scan 4s ease-in-out infinite alternate}
+    .panel-stamp{z-index:2;position:absolute;right:9%;bottom:12%;padding:14px 16px;border:1px solid #fa4b3b;color:#fff;background:#101a2d;font:500 10px "IBM Plex Mono",monospace;letter-spacing:.1em}
+    .panel-coordinates{position:absolute;z-index:2;top:11%;left:12%;color:#fff;font:500 9px "IBM Plex Mono",monospace;letter-spacing:.16em}
+    .spec-strip{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #ffffff24;border-bottom:1px solid #ffffff24}
+    .spec-strip span{padding:18px 8px;text-align:center;color:#e5e9ef;font:500 10px "IBM Plex Mono",monospace;letter-spacing:.08em}
+    .spec-strip span+span{border-left:1px solid #ffffff24}
+    .ivm-intro{display:grid;grid-template-columns:.75fr 1.25fr;gap:8vw;padding:104px 8vw 92px}
+    .ivm-intro h2,.capability-head h2,.ivm-contact h2{margin:12px 0;font:900 clamp(40px,6.8vw,82px)/.9 "Archivo",sans-serif;letter-spacing:-.08em}
+    .ivm-intro p{max-width:650px;color:#a9b5c6;font-size:14px;line-height:1.9}
+    .capability-section{padding:82px 6vw 100px;background:#f4f4ef;color:#101a2d}
+    .capability-head{display:flex;align-items:end;justify-content:space-between;gap:34px;margin-bottom:40px}
+    .capability-head .panel-label{color:#d33c2a}
+    .capability-head p{max-width:365px;color:#5d6877;font-size:13px;line-height:1.8}
+    .capability-grid{display:grid;grid-template-columns:1.05fr .95fr 1fr;gap:12px}
+    .capability{position:relative;min-height:380px;padding:24px;border:1px solid #10243b22;background:white;overflow:hidden}
+    .capability:nth-child(2){margin-top:42px}
+    .capability:nth-child(3){margin-top:84px}
+    .capability img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.24;mix-blend-mode:multiply;transition:opacity .35s,transform .6s}
+    .capability:hover img{opacity:.42;transform:scale(1.05)}
+    .capability:after{position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,#fff 88%);content:""}
+    .capability>*:not(img){position:relative;z-index:1}
+    .capability small{color:#d33c2a;font:600 10px "IBM Plex Mono",monospace}
+    .capability h3{margin:125px 0 8px;font-size:27px;font-weight:800;letter-spacing:-.06em}
+    .capability p{max-width:300px;margin:0;color:#586475;font-size:12px;line-height:1.7}
+    .diagram-band{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:center;padding:86px 8vw;background:#142b4b}
+    .diagram-band h2{margin:13px 0;font:900 clamp(38px,5.5vw,68px)/.95 "Archivo",sans-serif;letter-spacing:-.08em}
+    .diagram-band p{max-width:420px;color:#b8c5d5;font-size:13px;line-height:1.8}
+    .line-map{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #ffffff33;background:linear-gradient(90deg,transparent 33%,#ffffff22 33.2%,transparent 33.4%,transparent 66%,#ffffff22 66.2%,transparent 66.4%)}
+    .line-map span{min-height:125px;padding:16px;border-right:1px solid #ffffff26;border-bottom:1px solid #ffffff26;color:#f1f3f5;font:500 9px "IBM Plex Mono",monospace;letter-spacing:.08em}
+    .line-map span:after{display:block;width:7px;height:7px;margin-top:36px;border-radius:50%;background:#fa4b3b;box-shadow:0 0 18px #fa4b3b;content:""}
+    .ivm-contact{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;padding:95px 8vw}
+    .ivm-contact .panel-label{color:#fa6b5d}
+    .ivm-contact p{max-width:450px;color:#a9b5c6;font-size:14px;line-height:1.8}
+    .ivm-contact .button{margin-top:14px}
+    .ivm-contact-info{align-self:center;border-top:1px solid #ffffff35}
+    .ivm-info-row{display:grid;grid-template-columns:75px 1fr;gap:14px;padding:19px 0;border-bottom:1px solid #ffffff35}
+    .ivm-info-row span{color:#fa6b5d;font:500 9px "IBM Plex Mono",monospace;letter-spacing:.12em}
+    .ivm-info-row a,.ivm-info-row b{font-size:13px;overflow-wrap:anywhere}
+    .ivm .footer{font:10px "IBM Plex Mono",monospace}
+    @keyframes circuit-scan{from{top:17%}to{top:82%}}
+    @keyframes power-on{from{opacity:0;filter:contrast(1.6) brightness(.4)}to{opacity:.76;filter:contrast(1) brightness(1)}}
+    @media(max-width:850px){.panel-hero{grid-template-columns:1fr;padding:0 5vw 44px}.panel-copy{padding:52px 0 30px}.panel-art{min-height:450px;margin:0}.ivm-intro,.diagram-band,.ivm-contact{grid-template-columns:1fr}.capability-head{align-items:start;flex-direction:column}.capability-grid{grid-template-columns:1fr 1fr}.capability:nth-child(2),.capability:nth-child(3){margin-top:0}.capability:nth-child(3){grid-column:span 2}}
+    @media(max-width:560px){.panel-copy h1{font-size:clamp(54px,15vw,80px)}.panel-art{min-height:350px}.spec-strip{grid-template-columns:repeat(2,1fr)}.spec-strip span+span{border-left:0}.spec-strip span:nth-child(even){border-left:1px solid #ffffff24}.capability-grid{grid-template-columns:1fr}.capability:nth-child(3){grid-column:auto}.capability{min-height:320px}.line-map span{min-height:95px;padding:10px;font-size:8px}.ivm-contact{padding:72px 6vw}}
+    @media(prefers-reduced-motion:reduce){.panel-art img,.panel-art:after{animation:none}.capability img{transition:none}}
+  </style>
+</head>
+<body class="ivm">
+  <div class="announcement">LVSG · MDP · MTS / ATS · MCC · Bus duct</div>
+  <header class="nav"><a class="brand" href="index.html">IVM <span>/ PHILS</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button><nav class="nav-links" id="primary-nav" aria-label="Main navigation"><a href="#capabilities">Capabilities</a><a href="#systems">Systems</a><a href="#contact">Contact</a><a class="button" href="#contact">Project inquiry <span class="arrow">↗</span></a></nav></header>
+  <main>
+    <section class="panel-hero">
+      <div class="panel-copy"><span class="panel-code">03 / Electrical contracting / Quezon City</span><h1>Power.<br><span>Designed.</span><br>Delivered.</h1><p>Electrical consultancy, design and construction for industrial, manufacturing and commercial projects.</p><div class="panel-actions"><a class="button" href="#contact">Start a technical brief <span class="arrow">↗</span></a><a class="button outline" href="mailto:ivmphils@yahoo.com">Email IVM</a></div></div>
+      <div class="panel-art"><img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1400&q=88" alt="Electrician working on an electrical installation"><span class="panel-coordinates">IVM / SYSTEMS 03:17</span><span class="panel-stamp">LV / DISTRIBUTION / SITE</span></div>
+    </section>
+    <div class="spec-strip"><span>LVSG</span><span>MDP</span><span>MTS / ATS</span><span>MCC</span><span>BUS DUCT</span></div>
+    <section class="ivm-intro" id="systems"><div><span class="panel-label">Built around operations</span><h2>Make every connection count.</h2></div><div><p>Industrial and commercial electrical projects rely on thoughtful planning and dependable installation. IVM Phils Services & Contractor offers consultancy, design and construction across electrical systems and related equipment.</p><p>Share the site, project stage and system requirements to start a technical discussion. Specifications and work scope are confirmed directly with the team.</p></div></section>
+    <section class="capability-section" id="capabilities"><div class="capability-head"><div><span class="panel-label">Industrial capability / 01—03</span><h2>Power for the whole operation.</h2></div><p>From early technical discussions to installation, align electrical works with the facility and its operating needs.</p></div>
+      <div class="capability-grid">
+        <article class="capability reveal"><img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=82" alt="" loading="lazy"><small>01 / ENGINEERING</small><h3>Consultancy & design</h3><p>Low-voltage system planning and electrical design for project requirements.</p></article>
+        <article class="capability reveal"><img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=900&q=82" alt="" loading="lazy"><small>02 / FABRICATION</small><h3>Panels & components</h3><p>Panel boards, wire ways, cable trays and enclosures for electrical systems.</p></article>
+        <article class="capability reveal"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=82" alt="" loading="lazy"><small>03 / SITE WORK</small><h3>Installation</h3><p>Electrical works for industrial and commercial buildings and facilities.</p></article>
+      </div>
+    </section>
+    <section class="diagram-band"><div><span class="panel-label">System map / discussion points</span><h2>Start with the right technical detail.</h2><p>Bring your facility type, project stage and electrical system requirements to the first conversation.</p></div><div class="line-map" aria-label="Electrical system areas"><span>DESIGN / LV</span><span>FABRICATION</span><span>INSTALLATION</span><span>LVSG / MDP</span><span>MTS / ATS</span><span>MCC / BUS</span></div></section>
+    <section class="ivm-contact" id="contact"><div><span class="panel-label">Technical enquiries</span><h2>What do you need to power?</h2><p>Contact IVM to discuss electrical consultancy, fabrication and installation requirements.</p><div class="panel-actions"><a class="button" href="tel:09054915827">Call 0905 491 5827 <span class="arrow">↗</span></a><a class="button outline" href="mailto:ivmphils@yahoo.com">Send an email</a></div></div><div class="ivm-contact-info"><div class="ivm-info-row"><span>PHONE</span><a href="tel:09054915827">0905 491 5827</a></div><div class="ivm-info-row"><span>EMAIL</span><a href="mailto:ivmphils@yahoo.com">ivmphils@yahoo.com</a></div><div class="ivm-info-row"><span>BASE</span><b>Quezon City, Philippines</b></div></div></section>
+  </main>
+  <footer class="footer"><strong>IVM PHILS SERVICES & CONTRACTOR</strong><div class="footer-links"><a href="#capabilities">Capabilities</a><a href="#systems">Systems</a><a href="#contact">Contact</a></div><span>Concept preview · Verify details before launch</span></footer>
+  <div class="preview-note">Concept by QYNVORA-SOLUTIONS · Stock imagery is illustrative, not company-owned equipment.</div>
+  <script src="site.js"></script>
+</body>
+</html>
